@@ -1,3 +1,5 @@
+export type VocabularyCategory = "word" | "grammar";
+
 export type VocabularyEntry = {
   id: number;
   kanji: string;
@@ -7,4 +9,6 @@ export type VocabularyEntry = {
   nuance: string;
   example: string;
   group: string;
+  category?: VocabularyCategory;
+  formation?: string;
 };

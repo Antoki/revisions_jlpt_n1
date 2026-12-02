@@ -148,5 +148,155 @@
     "star": 3,
     "explanation": "食事はおろか着替えすらせずに＝食事はもちろん、着替えさえしないで",
     "meaning": "I was so tired that once home I did not even change, let alone eat, and fell into bed."
+  },
+  {
+    "id": 16,
+    "before": "終業のベルが",
+    "after": "飛び出していった。",
+    "pieces": ["運動場へ", "が早いか", "鳴る", "生徒たちは"],
+    "order": [2, 1, 3, 0],
+    "star": 1,
+    "explanation": "鳴るが早いか＝鳴ると同時に、すぐさま",
+    "meaning": "The instant the closing bell rang, the students rushed out to the playground."
+  },
+  {
+    "id": 17,
+    "before": "この映画は脚本の完成度は",
+    "after": "徹底的に計算されている。",
+    "pieces": ["に至るまで", "わずかな", "もちろんのこと", "効果音"],
+    "order": [2, 1, 3, 0],
+    "star": 3,
+    "explanation": "AはもちろんのことBに至るまで＝Aは言うまでもなく、細かいBまでずっと",
+    "meaning": "In this film, not only the script's polish but even the slightest sound effects are thoroughly calculated."
+  },
+  {
+    "id": 18,
+    "before": "長年の努力が報われなかった彼の胸中を",
+    "after": "。",
+    "pieces": ["涙を", "禁じ得ない", "思うと", "同情の"],
+    "order": [2, 3, 0, 1],
+    "star": 3,
+    "explanation": "同情の涙を禁じ得ない＝同情の涙を抑えることができない",
+    "meaning": "Thinking of how he felt when years of effort went unrewarded, one cannot hold back tears of sympathy."
+  },
+  {
+    "id": 19,
+    "before": "突然の知らせに彼が",
+    "after": "。",
+    "pieces": ["想像", "どれほど", "にかたくない", "驚いたかは"],
+    "order": [1, 3, 0, 2],
+    "star": 3,
+    "explanation": "想像にかたくない＝容易に想像できる",
+    "meaning": "It is not hard to imagine how shocked he must have been at the sudden news."
+  },
+  {
+    "id": 20,
+    "before": "この料理は素材の良さが",
+    "after": "生み出している。",
+    "pieces": ["と相まって", "味わいを", "熟練の技", "見事な"],
+    "order": [2, 0, 3, 1],
+    "star": 1,
+    "explanation": "熟練の技と相まって＝熟練の技と結びついて、さらに良い効果を出す",
+    "meaning": "The quality of the ingredients, coupled with seasoned skill, creates a superb flavor."
+  },
+  {
+    "id": 21,
+    "before": "両親の",
+    "after": "海外へ旅立ってしまった。",
+    "pieces": ["をよそに", "心配", "単身で", "切実な"],
+    "order": [3, 1, 0, 2],
+    "star": 2,
+    "explanation": "心配をよそに＝心配をまったく気にかけずに",
+    "meaning": "Ignoring his parents' earnest worry, he set off abroad all on his own."
+  },
+  {
+    "id": 22,
+    "before": "今回の契約内容に問題がないか、",
+    "after": "必要がある。",
+    "pieces": ["に照らして", "確認する", "現行の", "法律"],
+    "order": [2, 3, 0, 1],
+    "star": 2,
+    "explanation": "現行の法律に照らして＝現在の法律と照らし合わせて",
+    "meaning": "We need to check whether there are any issues with this contract in light of current law."
+  },
+  {
+    "id": 23,
+    "before": "彼は自らの無実を",
+    "after": "奔走した。",
+    "pieces": ["証人を求めて", "がために", "証明せん", "有力な"],
+    "order": [2, 1, 3, 0],
+    "star": 1,
+    "explanation": "証明せんがために＝どうしても証明するために（する→せん）",
+    "meaning": "In order to prove his innocence, he ran about in search of a compelling witness."
+  },
+  {
+    "id": 24,
+    "before": "国の政治を担う",
+    "after": "行為は許されない。",
+    "pieces": ["裏切るような", "たるもの", "議員", "国民の信頼を"],
+    "order": [2, 1, 3, 0],
+    "star": 1,
+    "explanation": "議員たるもの＝議員という責任ある立場にある人は",
+    "meaning": "Someone of the standing of a lawmaker bearing national politics must never betray the public's trust."
+  },
+  {
+    "id": 25,
+    "before": "経験豊富な",
+    "after": "信じがたい。",
+    "pieces": ["基本的な", "ともあろうものが", "確認を怠るとは", "医師"],
+    "order": [3, 1, 0, 2],
+    "star": 1,
+    "explanation": "医師ともあろうものが＝立派な医師であるはずの人が（残念・意外）",
+    "meaning": "It is hard to believe that an experienced doctor of all people would neglect a basic check."
+  },
+  {
+    "id": 26,
+    "before": "在学中に留学したいと思っていたが、",
+    "after": "だった。",
+    "pieces": ["行けずじまい", "めどが", "費用の", "立たないまま"],
+    "order": [2, 1, 3, 0],
+    "star": 3,
+    "explanation": "行けずじまいだった＝結局最後まで行けないまま終わった",
+    "meaning": "I wanted to study abroad while in university, but without finding a way to cover the cost, I ended up never going."
+  },
+  {
+    "id": 27,
+    "before": "無事に運転免許を",
+    "after": "怖い。",
+    "pieces": ["とはいうものの", "道路を走るのは", "取得した", "交通量の多い"],
+    "order": [2, 0, 3, 1],
+    "star": 1,
+    "explanation": "取得したとはいうものの＝確かに取得したが、実際は",
+    "meaning": "Although I safely got my driver's license, driving on busy roads is still scary."
+  },
+  {
+    "id": 28,
+    "before": "健康のために毎朝",
+    "after": "引かなくなった。",
+    "pieces": ["からというもの", "走るように", "風邪ひとつ", "なって"],
+    "order": [1, 3, 0, 2],
+    "star": 2,
+    "explanation": "走るようになってからというもの＝それをきっかけに、ずっと状態が変わって",
+    "meaning": "Ever since I started running every morning for my health, I haven't caught even a single cold."
+  },
+  {
+    "id": 29,
+    "before": "決断の早い",
+    "after": "時間がかかる。",
+    "pieces": ["選ぶにも", "姉", "にひきかえ", "妹は何を"],
+    "order": [1, 2, 3, 0],
+    "star": 1,
+    "explanation": "姉にひきかえ＝姉とは正反対で",
+    "meaning": "In sharp contrast to her quick-deciding older sister, the younger sister takes time choosing anything."
+  },
+  {
+    "id": 30,
+    "before": "地域の皆様が一日も早く",
+    "after": "やみません。",
+    "pieces": ["取り戻されることを", "平穏な", "願って", "日常を"],
+    "order": [1, 3, 0, 2],
+    "star": 3,
+    "explanation": "願ってやみません＝心から強くいつまでも願っています",
+    "meaning": "We sincerely and unceasingly hope that everyone in the region regains peaceful daily life as soon as possible."
   }
 ]
