@@ -33,7 +33,9 @@ export function toHiragana(value: string): string {
 }
 
 export function normalizeReading(value: string): string {
-  return toHiragana(value.normalize("NFKC")).replace(/\s+/g, "").trim();
+  return toHiragana(value.normalize("NFKC"))
+    .replace(/[\s〜~～・]+/g, "")
+    .trim();
 }
 
 export function stripDiacritics(value: string): string {
@@ -62,10 +64,18 @@ export function acceptedMeanings(entry: Pick<VocabularyEntry, "meaning" | "meani
 
     for (const part of source.split(/[,;、]+|\s\/\s/)) {
       const cleaned = normalizeMeaning(part);
-      if (cleaned) accepted.add(cleaned);
+      if (cleaned) {
+        accepted.add(cleaned);
+        const bareVerb = cleaned.replace(/^to\s+/, "");
+        if (bareVerb) accepted.add(bareVerb);
+      }
 
       const withoutParens = normalizeMeaning(part.replace(/\([^)]*\)/g, " "));
-      if (withoutParens) accepted.add(withoutParens);
+      if (withoutParens) {
+        accepted.add(withoutParens);
+        const bareWithoutParens = withoutParens.replace(/^to\s+/, "");
+        if (bareWithoutParens) accepted.add(bareWithoutParens);
+      }
     }
 
     for (const match of source.matchAll(/\(([^)]+)\)/g)) {

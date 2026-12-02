@@ -7,6 +7,7 @@ type SearchBarProps = {
   onChange: (value: string) => void;
   resultCount: number;
   totalCount: number;
+  idleLabel?: string;
 };
 
 export function SearchBar({
@@ -14,11 +15,12 @@ export function SearchBar({
   onChange,
   resultCount,
   totalCount,
+  idleLabel,
 }: SearchBarProps) {
   return (
     <div className="space-y-2">
       <label htmlFor="vocab-search" className="sr-only">
-        Search vocabulary
+        Search vocabulary and grammar
       </label>
       <div className="relative">
         <Search
@@ -30,7 +32,7 @@ export function SearchBar({
           type="search"
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          placeholder="Kanji, kana, or meaning"
+          placeholder="Kanji, kana, grammar, or meaning"
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
@@ -40,7 +42,7 @@ export function SearchBar({
       <p className="text-xs text-muted" aria-live="polite">
         {value.trim()
           ? `${resultCount} match${resultCount === 1 ? "" : "es"}`
-          : `${totalCount} words`}
+          : (idleLabel ?? `${totalCount} entries`)}
       </p>
     </div>
   );

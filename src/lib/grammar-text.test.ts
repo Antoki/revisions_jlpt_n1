@@ -6,7 +6,9 @@ import {
   listQuestions,
 } from "./grammar-text";
 
-const answers = [2, 2, 1, 3, 4, 4, 1, 3, 4, 1, 2, 4, 1, 4, 3];
+const answers = [
+  2, 2, 1, 3, 4, 4, 1, 3, 4, 1, 2, 4, 1, 4, 3, 1, 2, 3, 2, 1, 1, 3, 2, 4, 2,
+];
 
 const snippets = [
   "自分にとって魅力的な仕事であるに越したことはない。",
@@ -24,13 +26,23 @@ const snippets = [
   "ところが、出張から帰った父は、ことのほかご機嫌ななめで",
   "そんなに居てもらいたいのなら",
   "確執があると思われるに違いない。",
+  "とはいうものの、画面上でざっと目を通しただけの情報は",
+  "スクロールしながら読むそばから内容を忘れてしまい",
+  "紙の質感や重みと相まって、記憶の定着を助けている",
+  "とはいえ、デジタル機器による読書をすべて否定する必要はない。",
+  "求められている姿勢なのではあるまいか。",
+  "海外の見本市に出展してからというもの、注文が相次ぐようになった。",
+  "伝統の製法に則って丁寧に仕上げながらも",
+  "いまや国内にとどまらず、欧米やアジアのレストランにまで",
+  "並々ならぬ苦労があったことは想像にかたくない。",
+  "豊かに受け継がれていくことを願ってやまない。",
 ];
 
 describe("grammar in text", () => {
   const passages = getGrammarText();
   const questions = listQuestions(passages);
 
-  it("covers the fifteen blanks in book order", () => {
+  it("covers all twenty-five blanks in order", () => {
     expect(questions.map((item) => item.blank.id)).toEqual(
       answers.map((_, index) => index + 1),
     );

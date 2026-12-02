@@ -4,6 +4,7 @@ import { Check, X } from "lucide-react";
 import type { FormEvent, KeyboardEvent, RefObject } from "react";
 import type { CardAttempt } from "@/lib/quiz";
 import type { VocabularyEntry } from "@/lib/types";
+import { getEntryCategory } from "@/lib/vocabulary";
 
 type FlashcardFormProps = {
   entry: VocabularyEntry;
@@ -90,7 +91,7 @@ export function FlashcardForm({
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="rounded-xl border border-line bg-surface px-4 py-8 text-center">
         <p className="text-xs font-medium tracking-wide text-muted uppercase">
-          Word
+          {getEntryCategory(entry) === "grammar" ? "Grammar" : "Word"}
         </p>
         <p lang="ja" className="mt-3 text-4xl font-medium tracking-wide text-ink">
           {entry.kanji}
@@ -176,9 +177,19 @@ export function FlashcardForm({
             <p lang="ja" className="mt-2 text-ink">
               {entry.kana}
             </p>
+            {entry.formation ? (
+              <p lang="ja" className="mt-1 text-xs text-muted">
+                {entry.formation}
+              </p>
+            ) : null}
             <p className="mt-1 text-ink">{entry.meaning}</p>
             {entry.meaningFr && entry.meaningFr !== entry.meaning ? (
               <p className="mt-0.5 text-muted">{entry.meaningFr}</p>
+            ) : null}
+            {entry.example ? (
+              <p lang="ja" className="mt-2 border-t border-line pt-2 text-xs leading-relaxed text-muted">
+                {entry.example}
+              </p>
             ) : null}
           </div>
         ) : null}
@@ -189,7 +200,7 @@ export function FlashcardForm({
         type="submit"
         className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        {resolved ? (isLast ? "See results" : "Next word") : "Check"}
+            {resolved ? (isLast ? "See results" : "Next card") : "Check"}
       </button>
     </form>
   );

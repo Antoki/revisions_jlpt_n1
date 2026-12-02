@@ -1,26 +1,37 @@
 "use client";
 
 import { Layers } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { SESSION_SIZE } from "@/lib/quiz";
 import type { VocabularyEntry } from "@/lib/types";
+import { getEntryCategory } from "@/lib/vocabulary";
 import { FlashcardForm } from "./FlashcardForm";
 import { Hearts } from "./Hearts";
-import { usePracticeSession } from "./use-practice-session";
+import { usePracticeSession, type PracticeFilter } from "./use-practice-session";
 
 export function PracticeSession({ entries }: { entries: VocabularyEntry[] }) {
   const {
     phase,
+    filter,
+    setFilter,
+    poolSize,
     cards,
     current,
     index,
     passedCount,
     startSession,
+    resetToIdle,
     setReading,
     setMeaning,
     checkAnswer,
     goToNext,
   } = usePracticeSession(entries);
+
+  const wordCount = useMemo(
+    () => entries.filter((entry) => getEntryCategory(entry) === "word").length,
+    [entries],
+  );
+  const grammarCount = entries.length - wordCount;
 
   const readingInputRef = useRef<HTMLInputElement>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
@@ -48,27 +59,60 @@ export function PracticeSession({ entries }: { entries: VocabularyEntry[] }) {
   }
 
   if (phase === "idle") {
-    const size = Math.min(SESSION_SIZE, entries.length);
+    const size = Math.min(SESSION_SIZE, poolSize);
+    const filterOptions: { id: PracticeFilter; label: string }[] = [
+      { id: "all", label: `All (${entries.length})` },
+      { id: "word", label: `Words (${wordCount})` },
+      { id: "grammar", label: `Grammar (${grammarCount})` },
+    ];
+    const poolDescription =
+      filter === "word"
+        ? `${size} words drawn from ${poolSize} N1 words`
+        : filter === "grammar"
+          ? `${size} items drawn from ${poolSize} N1 grammar rules`
+          : `${size} items drawn from the full ${poolSize}-entry list`;
+
     return (
       <div className="flex flex-col gap-6">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Review</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Type the reading and a French or English meaning. Missed words come
+            Type the reading and a French or English meaning. Missed items come
             back more often in later batches.
           </p>
         </div>
 
         <div className="rounded-xl border border-line bg-surface px-4 py-6">
-          <ul className="space-y-2 text-sm text-ink">
-            <li>{`${size} words drawn from the full list`}</li>
-            <li>3 shared chances per word</li>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Review focus">
+            {filterOptions.map((option) => {
+              const active = filter === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(option.id)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    active
+                      ? "border-accent bg-accent text-paper"
+                      : "border-line bg-paper text-muted hover:text-ink"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+          <ul className="mt-5 space-y-2 text-sm text-ink">
+            <li>{poolDescription}</li>
+            <li>3 shared chances per card</li>
             <li>Either translation is accepted</li>
           </ul>
           <button
             type="button"
+            disabled={poolSize === 0}
             onClick={startSession}
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40"
           >
             Start session
           </button>
@@ -104,17 +148,26 @@ export function PracticeSession({ entries }: { entries: VocabularyEntry[] }) {
           </div>
         ) : (
           <p className="rounded-xl border border-ok/30 bg-ok/10 px-4 py-3 text-sm text-ok">
-            Clean session. Those words will show up less often next time.
+            Clean session. Those items will show up less often next time.
           </p>
         )}
 
-        <button
-          type="button"
-          onClick={startSession}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          Start another session
-        </button>
+        <div className="flex flex-col gap-2">
+          <button
+            type="button"
+            onClick={startSession}
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Start another session
+          </button>
+          <button
+            type="button"
+            onClick={resetToIdle}
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-line bg-surface px-5 text-sm font-medium text-ink transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Change focus
+          </button>
+        </div>
       </div>
     );
   }

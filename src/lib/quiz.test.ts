@@ -28,8 +28,10 @@ describe("isReadingCorrect", () => {
     expect(isReadingCorrect("りすく", "リスク")).toBe(true);
   });
 
-  it("ignores surrounding spaces", () => {
+  it("ignores surrounding spaces and wave dashes", () => {
     expect(isReadingCorrect("  ほうき  ", "ほうき")).toBe(true);
+    expect(isReadingCorrect("にせよにせよ", "にせよ〜にせよ")).toBe(true);
+    expect(isReadingCorrect("にせよ~にせよ", "にせよ〜にせよ")).toBe(true);
   });
 
   it("rejects a different reading", () => {
@@ -80,6 +82,15 @@ describe("isMeaningCorrect", () => {
       isMeaningCorrect("remuneration", {
         meaning: "payment",
         meaningFr: "cachet, rémunération (freelance/artiste)",
+      }),
+    ).toBe(true);
+  });
+
+  it("accepts bare English verbs when stored with a leading 'to'", () => {
+    expect(
+      isMeaningCorrect("shoulder", {
+        meaning: "to shoulder, to bear responsibility",
+        meaningFr: "assumer",
       }),
     ).toBe(true);
   });
