@@ -15,7 +15,7 @@ export default function DictionaryPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Dictionary</h1>
         <p className="mt-1 text-sm text-muted">
-          Search the full N1 list by kanji, reading, or meaning.
+          Search N1 words, grammar rules, and verb forms by kanji, reading, or meaning.
         </p>
       </div>
       <VocabularyExplorer entries={entries} verbGroups={getVerbForms()} />

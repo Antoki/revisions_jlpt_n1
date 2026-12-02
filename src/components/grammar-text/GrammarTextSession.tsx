@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, FileText, X } from "lucide-react";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   insertedText,
   listQuestions,
@@ -10,14 +10,17 @@ import {
 } from "@/lib/grammar-text";
 
 type Phase = "idle" | "active" | "summary";
+type SetFilter = "all" | "extra" | "book";
+
+const BOOK_PASSAGE_LIMIT = 3;
 
 export function GrammarTextSession({
   passages,
 }: {
   passages: GrammarTextPassage[];
 }) {
-  const questions = listQuestions(passages);
   const [phase, setPhase] = useState<Phase>("idle");
+  const [setFilter, setSetFilter] = useState<SetFilter>("all");
   const [passageIndex, setPassageIndex] = useState(0);
   const [selected, setSelected] = useState<Record<number, number>>({});
   const [activeBlankId, setActiveBlankId] = useState<number | null>(null);
@@ -30,10 +33,25 @@ export function GrammarTextSession({
   const blankRefs = useRef(new Map<number, HTMLButtonElement>());
   const questionRefs = useRef(new Map<number, HTMLElement>());
 
-  const passage = passages[passageIndex];
+  const bookPassages = useMemo(
+    () => passages.filter((item) => item.id <= BOOK_PASSAGE_LIMIT),
+    [passages],
+  );
+  const extraPassages = useMemo(
+    () => passages.filter((item) => item.id > BOOK_PASSAGE_LIMIT),
+    [passages],
+  );
+  const activePassages =
+    setFilter === "book"
+      ? bookPassages
+      : setFilter === "extra"
+        ? extraPassages
+        : passages;
+  const questions = listQuestions(activePassages);
+  const passage = activePassages[passageIndex];
 
   function begin() {
-    const first = passages[0];
+    const first = activePassages[0];
     setPhase("active");
     setPassageIndex(0);
     setSelected({});
@@ -52,7 +70,7 @@ export function GrammarTextSession({
     firstChoiceRef.current?.focus({ preventScroll: true });
   }, [phase, passageIndex, checked]);
 
-  if (questions.length === 0) {
+  if (passages.length === 0) {
     return (
       <div role="status" className="px-4 py-16 text-center">
         <FileText className="mx-auto size-8 text-muted" aria-hidden="true" />
@@ -62,6 +80,12 @@ export function GrammarTextSession({
   }
 
   if (phase === "idle") {
+    const filterOptions: { id: SetFilter; label: string }[] = [
+      { id: "all", label: `All (${passages.length})` },
+      { id: "extra", label: `Extra N1 (${extraPassages.length})` },
+      { id: "book", label: `Book (${bookPassages.length})` },
+    ];
+
     return (
       <div className="flex flex-col gap-6">
         <div>
@@ -72,16 +96,37 @@ export function GrammarTextSession({
           </p>
         </div>
         <div className="rounded-xl border border-line bg-surface px-4 py-6">
-          <ul className="space-y-2 text-sm text-ink">
-            <li>{`${passages.length} passages, ${questions.length} blanks, in book order`}</li>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Passage set">
+            {filterOptions.map((option) => {
+              const active = setFilter === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSetFilter(option.id)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    active
+                      ? "border-accent bg-accent text-paper"
+                      : "border-line bg-paper text-muted hover:text-ink"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+          <ul className="mt-5 space-y-2 text-sm text-ink">
+            <li>{`${activePassages.length} passages, ${questions.length} blanks`}</li>
             <li>Every blank for a passage is shown together</li>
             <li>Select a numbered blank, then the expression you want</li>
             <li>A note appears after you check the passage</li>
           </ul>
           <button
             type="button"
+            disabled={activePassages.length === 0}
             onClick={begin}
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40"
           >
             Start
           </button>
@@ -128,13 +173,22 @@ export function GrammarTextSession({
             );
           })}
         </ul>
-        <button
-          type="button"
-          onClick={begin}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          Start again
-        </button>
+        <div className="flex flex-col gap-2">
+          <button
+            type="button"
+            onClick={begin}
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Start again
+          </button>
+          <button
+            type="button"
+            onClick={() => setPhase("idle")}
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-line bg-surface px-5 text-sm font-medium text-ink transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Choose set
+          </button>
+        </div>
       </div>
     );
   }
@@ -145,7 +199,7 @@ export function GrammarTextSession({
     (blank) => selected[blank.id] !== undefined,
   ).length;
   const allFilled = filledCount === passage.blanks.length;
-  const isLast = passageIndex + 1 >= passages.length;
+  const isLast = passageIndex + 1 >= activePassages.length;
 
   function choose(blankId: number, choiceIndex: number) {
     setSelected((prev) => ({ ...prev, [blankId]: choiceIndex }));
@@ -194,7 +248,7 @@ export function GrammarTextSession({
       <div>
         <h1 className="text-lg font-semibold tracking-tight">Grammar in text</h1>
         <p className="mt-0.5 text-sm text-muted">
-          Passage {passageIndex + 1} / {passages.length}
+          Passage {passageIndex + 1} / {activePassages.length}
         </p>
       </div>
 
@@ -317,7 +371,7 @@ export function GrammarTextSession({
             setPhase("summary");
             return;
           }
-          const next = passages[passageIndex + 1];
+          const next = activePassages[passageIndex + 1];
           setPassageIndex((value) => value + 1);
           setSelected({});
           setActiveBlankId(next?.blanks[0]?.id ?? null);
