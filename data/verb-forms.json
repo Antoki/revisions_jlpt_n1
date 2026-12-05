@@ -334,5 +334,257 @@
         "meaningFr": "est en train de, ou a déjà fait"
       }
     ]
+  },
+  {
+    "id": "suru-classical",
+    "verb": "する",
+    "kana": "する",
+    "pattern": "Classical N1 patterns split する into す- and せ- stems. Check which stem each ending requires.",
+    "patternFr": "Les tournures classiques N1 découpent する entre radical す et radical せ selon l'auxiliaire.",
+    "example": "自らの無実を証明せんがため、彼は必死に証拠を集めた。",
+    "forms": [
+      {
+        "form": "すべく",
+        "kana": "すべく",
+        "label": "べく (purpose)",
+        "labelFr": "べく (but)",
+        "meaning": "in order to do (すべく or するべく)",
+        "meaningFr": "afin de faire (すべく ou するべく)"
+      },
+      {
+        "form": "せざるを得ない",
+        "kana": "せざるをえない",
+        "label": "ざるを得ない",
+        "labelFr": "ざるを得ない",
+        "meaning": "have no choice but to do (never しざる)",
+        "meaningFr": "ne pas avoir d'autre choix que de faire (jamais しざる)"
+      },
+      {
+        "form": "せんがため",
+        "kana": "せんがため",
+        "label": "んがため / んばかり",
+        "labelFr": "んがため / んばかり",
+        "meaning": "in order to do; on the verge of doing",
+        "meaningFr": "dans le seul but de faire ; sur le point de faire"
+      },
+      {
+        "form": "せずじまい",
+        "kana": "せずじまい",
+        "label": "ずじまい / ずとも",
+        "labelFr": "ずじまい / ずとも",
+        "meaning": "ended up not doing; even without doing",
+        "meaningFr": "a fini sans le faire ; même sans faire"
+      }
+    ]
+  },
+  {
+    "id": "ariuru",
+    "verb": "あり得る",
+    "kana": "ありうる",
+    "pattern": "ます-stem + 得る reads うる or える in the dictionary form, but conjugates only as え- in negative and past.",
+    "patternFr": "Radical en ます + 得る se lit うる ou える au présent affirmatif, mais uniquement え- au négatif et au passé.",
+    "example": "どれほど注意していても、ミスは起こり得るものだ。",
+    "forms": [
+      {
+        "form": "あり得る",
+        "kana": "ありうる・ありえる",
+        "label": "affirmative",
+        "labelFr": "affirmatif",
+        "meaning": "is possible (both うる and える)",
+        "meaningFr": "est possible (うる et える sont tous deux justes)"
+      },
+      {
+        "form": "あり得ない",
+        "kana": "ありえない",
+        "label": "negative",
+        "labelFr": "négatif",
+        "meaning": "is impossible (never ありうない)",
+        "meaningFr": "est impossible (jamais ありうない)"
+      },
+      {
+        "form": "あり得た",
+        "kana": "ありえた",
+        "label": "past",
+        "labelFr": "passé",
+        "meaning": "could have happened",
+        "meaningFr": "aurait pu arriver"
+      },
+      {
+        "form": "起こり得る",
+        "kana": "おこりうる",
+        "label": "ます-stem + 得る",
+        "labelFr": "radical en ます + 得る",
+        "meaning": "can occur (built the same way on any verb)",
+        "meaningFr": "peut se produire (même construction sur tout verbe)"
+      }
+    ]
+  },
+  {
+    "id": "shinjiru",
+    "verb": "信じる",
+    "kana": "しんじる",
+    "pattern": "Four N1 modality endings on the ます-stem with sharply different meanings.",
+    "patternFr": "Quatre suffixes modaux sur le radical en ます aux sens très distincts.",
+    "example": "ベテランの彼がそんなミスをしたとはにわかには信じがたい。",
+    "forms": [
+      {
+        "form": "信じがたい",
+        "kana": "しんじがたい",
+        "label": "ます-stem + がたい",
+        "labelFr": "radical en ます + がたい",
+        "meaning": "hard to bring oneself to believe",
+        "meaningFr": "difficile à croire psychologiquement"
+      },
+      {
+        "form": "信じかねる",
+        "kana": "しんじかねる",
+        "label": "ます-stem + かねる",
+        "labelFr": "radical en ます + かねる",
+        "meaning": "cannot accept / polite refusal",
+        "meaningFr": "ne pouvoir se résoudre à (souvent refus poli)"
+      },
+      {
+        "form": "招きかねない",
+        "kana": "まねきかねない",
+        "label": "ます-stem + かねない",
+        "labelFr": "radical en ます + かねない",
+        "meaning": "might well invite (an unwelcome result)",
+        "meaningFr": "risque fort d'entraîner (une mauvaise conséquence)"
+      },
+      {
+        "form": "信じっこない",
+        "kana": "しんじっこない",
+        "label": "ます-stem + っこない",
+        "labelFr": "radical en ます + っこない",
+        "meaning": "no way anyone will believe it (spoken)",
+        "meaningFr": "aucune chance qu'on le croie (familier)"
+      }
+    ]
+  },
+  {
+    "id": "yurusu",
+    "verb": "許す",
+    "kana": "ゆるす",
+    "pattern": "Classical prohibition and obligation endings attach to the dictionary form.",
+    "patternFr": "Les terminaisons classiques d'interdiction et d'indignité s'attachent à la forme du dictionnaire.",
+    "example": "データを改ざんするなど、研究者にあるまじき行為だ。",
+    "forms": [
+      {
+        "form": "許すべからず",
+        "kana": "ゆるすべからず",
+        "label": "dictionary + べからず",
+        "labelFr": "dictionnaire + べからず",
+        "meaning": "must not forgive (sentence-final rule)",
+        "meaningFr": "il ne faut pas pardonner (fin de phrase)"
+      },
+      {
+        "form": "許すべからざる",
+        "kana": "ゆるすべからざる",
+        "label": "dictionary + べからざる + noun",
+        "labelFr": "dictionnaire + べからざる + nom",
+        "meaning": "unforgivable (modifies a noun)",
+        "meaningFr": "impardonnable (devant un nom)"
+      },
+      {
+        "form": "許すまじき",
+        "kana": "ゆるすまじき",
+        "label": "dictionary + まじき + noun",
+        "labelFr": "dictionnaire + まじき + nom",
+        "meaning": "inexcusable given one's duty",
+        "meaningFr": "inadmissible au regard de son devoir"
+      },
+      {
+        "form": "許されざる",
+        "kana": "ゆるされざる",
+        "label": "passive stem + ざる + noun",
+        "labelFr": "passif + ざる + nom",
+        "meaning": "that cannot be forgiven",
+        "meaningFr": "qui ne saurait être pardonné"
+      }
+    ]
+  },
+  {
+    "id": "kiku",
+    "verb": "聞く",
+    "kana": "きく",
+    "pattern": "Immediate succession endings differ in whether they take dictionary Vる or past Vた.",
+    "patternFr": "Les tournures de succession immédiate exigent tantôt le dictionnaire Vる, tantôt le passé Vた.",
+    "example": "知らせを聞くが早いか、彼女は病院へと駆け出した。",
+    "forms": [
+      {
+        "form": "聞くが早いか",
+        "kana": "きくがはやいか",
+        "label": "dictionary + が早いか",
+        "labelFr": "dictionnaire + が早いか",
+        "meaning": "the very instant one hears (one-time event)",
+        "meaningFr": "à la seconde même où l'on entend (fait unique)"
+      },
+      {
+        "form": "聞くや否や",
+        "kana": "きくやいなや",
+        "label": "dictionary + や否や",
+        "labelFr": "dictionnaire + や否や",
+        "meaning": "no sooner has one heard than (written)",
+        "meaningFr": "sitôt entendu que (écrit soutenu)"
+      },
+      {
+        "form": "聞いたとたんに",
+        "kana": "きいたとたんに",
+        "label": "past + とたんに",
+        "labelFr": "passé + とたんに",
+        "meaning": "just as one heard (takes Vた only)",
+        "meaningFr": "au moment où l'on a entendu (prend Vた uniquement)"
+      },
+      {
+        "form": "聞くそばから",
+        "kana": "きくそばから",
+        "label": "Vる / Vた + そばから",
+        "labelFr": "Vる / Vた + そばから",
+        "meaning": "as soon as one hears (repeatedly forgotten)",
+        "meaningFr": "à peine entendu qu'on oublie (répétitif)"
+      }
+    ]
+  },
+  {
+    "id": "souzou",
+    "verb": "想像する",
+    "kana": "そうぞうする",
+    "pattern": "Formal N1 evaluation endings distinguish easy inference, mere thought, and impossibility.",
+    "patternFr": "Les tournures d'évaluation soutenues distinguent ce qui se conçoit aisément, la simple pensée et l'impossible.",
+    "example": "当事者の苦悩は、外部の人間にも想像にかたくない。",
+    "forms": [
+      {
+        "form": "想像にかたくない",
+        "kana": "そうぞうにかたくない",
+        "label": "noun / Vる + にかたくない",
+        "labelFr": "nom / Vる + にかたくない",
+        "meaning": "not hard to imagine",
+        "meaningFr": "aisé à imaginer"
+      },
+      {
+        "form": "想像するだに",
+        "kana": "そうぞうするだに",
+        "label": "Vる + だに",
+        "labelFr": "Vる + だに",
+        "meaning": "even just imagining it (is terrifying)",
+        "meaningFr": "rien que de l'imaginer (effrayant)"
+      },
+      {
+        "form": "想像するに足る",
+        "kana": "そうぞうするにたる",
+        "label": "Vる / noun + に足る",
+        "labelFr": "Vる / nom + に足る",
+        "meaning": "enough to warrant imagining",
+        "meaningFr": "suffisant pour laisser imaginer"
+      },
+      {
+        "form": "想像すべくもない",
+        "kana": "そうぞうすべくもない",
+        "label": "Vる + べくもない",
+        "labelFr": "Vる + べくもない",
+        "meaning": "beyond all possibility of imagining",
+        "meaningFr": "impossible même à imaginer"
+      }
+    ]
   }
 ]

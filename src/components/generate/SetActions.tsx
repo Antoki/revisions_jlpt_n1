@@ -13,18 +13,21 @@ export function SetActions({
   generate,
   alternateLabel,
   onAlternate,
+  startDisabled = false,
 }: {
   onStart: () => void;
   generate?: GenerateRequest;
   alternateLabel?: string;
   onAlternate?: () => void;
+  startDisabled?: boolean;
 }) {
   return (
     <div className="mt-6 flex flex-col gap-3">
       <button
         type="button"
         onClick={onStart}
-        className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        disabled={startDisabled}
+        className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40"
       >
         Start
       </button>

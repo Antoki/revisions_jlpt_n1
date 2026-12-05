@@ -11,6 +11,9 @@ import {
 } from "@/lib/quiz";
 import { loadWeights, saveWeights } from "@/lib/quiz-weights";
 import type { VocabularyEntry } from "@/lib/types";
+import { getEntryCategory } from "@/lib/vocabulary";
+
+export type PracticeFilter = "all" | "word" | "grammar";
 
 export type SessionCard = {
   entry: VocabularyEntry;
@@ -23,8 +26,14 @@ export type PracticePhase = "idle" | "active" | "summary";
 
 export function usePracticeSession(entries: VocabularyEntry[]) {
   const [phase, setPhase] = useState<PracticePhase>("idle");
+  const [filter, setFilter] = useState<PracticeFilter>("all");
   const [cards, setCards] = useState<SessionCard[]>([]);
   const [index, setIndex] = useState(0);
+
+  const pool = useMemo(() => {
+    if (filter === "all") return entries;
+    return entries.filter((entry) => getEntryCategory(entry) === filter);
+  }, [entries, filter]);
 
   const current = cards[index] ?? null;
   const passedCount = useMemo(
@@ -33,7 +42,7 @@ export function usePracticeSession(entries: VocabularyEntry[]) {
   );
 
   const startSession = useCallback(() => {
-    const batch = pickWeightedBatch(entries, loadWeights(), SESSION_SIZE);
+    const batch = pickWeightedBatch(pool, loadWeights(), SESSION_SIZE);
     setCards(
       batch.map((entry) => ({
         entry,
@@ -44,7 +53,11 @@ export function usePracticeSession(entries: VocabularyEntry[]) {
     );
     setIndex(0);
     setPhase(batch.length === 0 ? "idle" : "active");
-  }, [entries]);
+  }, [pool]);
+
+  const resetToIdle = useCallback(() => {
+    setPhase("idle");
+  }, []);
 
   const setReading = useCallback((value: string) => {
     setCards((currentCards) =>
@@ -102,11 +115,15 @@ export function usePracticeSession(entries: VocabularyEntry[]) {
 
   return {
     phase,
+    filter,
+    setFilter,
+    poolSize: pool.length,
     cards,
     current,
     index,
     passedCount,
     startSession,
+    resetToIdle,
     setReading,
     setMeaning,
     checkAnswer,

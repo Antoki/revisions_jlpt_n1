@@ -5,6 +5,7 @@ import {
   type DragEvent as ReactDragEvent,
   type PointerEvent as ReactPointerEvent,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -19,6 +20,9 @@ import {
 } from "@/lib/sentence-build";
 
 type Phase = "idle" | "active" | "summary";
+type SetFilter = "all" | "extra" | "book";
+
+const BOOK_LIMIT = 15;
 
 export function SentenceBuildSession({
   items,
@@ -36,6 +40,7 @@ export function SentenceBuildSession({
   onBegin?: () => void;
 }) {
   const [phase, setPhase] = useState<Phase>("idle");
+  const [setFilter, setSetFilter] = useState<SetFilter>("all");
   const [index, setIndex] = useState(0);
   const [slots, setSlots] = useState<(number | null)[]>([]);
   const [drag, setDrag] = useState<{
@@ -57,7 +62,22 @@ export function SentenceBuildSession({
   const firstChoiceRef = useRef<HTMLButtonElement>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
 
-  const current = items[index];
+  const bookItems = useMemo(
+    () => items.filter((item) => item.id <= BOOK_LIMIT),
+    [items],
+  );
+  const extraItems = useMemo(
+    () => items.filter((item) => item.id > BOOK_LIMIT),
+    [items],
+  );
+  const activeItems =
+    setFilter === "book"
+      ? bookItems
+      : setFilter === "extra"
+        ? extraItems
+        : items;
+
+  const current = activeItems[index];
 
   useEffect(() => {
     if (phase !== "active") return;
@@ -78,6 +98,12 @@ export function SentenceBuildSession({
   }
 
   if (phase === "idle") {
+    const filterOptions: { id: SetFilter; label: string }[] = [
+      { id: "all", label: `All (${items.length})` },
+      { id: "extra", label: `Extra N1 (${extraItems.length})` },
+      { id: "book", label: `Book (${bookItems.length})` },
+    ];
+
     return (
       <div className="flex flex-col gap-6">
         <div>
@@ -88,8 +114,28 @@ export function SentenceBuildSession({
           </p>
         </div>
         <div className="rounded-xl border border-line bg-surface px-4 py-6">
-          <ul className="space-y-2 text-sm text-ink">
-            <li>{summary ?? `${items.length} questions, in book order`}</li>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Question set">
+            {filterOptions.map((option) => {
+              const active = setFilter === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSetFilter(option.id)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    active
+                      ? "border-accent bg-accent text-paper"
+                      : "border-line bg-paper text-muted hover:text-ink"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+          <ul className="mt-5 space-y-2 text-sm text-ink">
+            <li>{summary ?? `${activeItems.length} questions in order`}</li>
             <li>Drag words into the blanks. Only the star is checked</li>
             <li>A note appears after you check, when the key has one</li>
             {generate ? <li>Or write a new JLPT N1 set for today</li> : null}
@@ -107,6 +153,7 @@ export function SentenceBuildSession({
             generate={generate}
             alternateLabel={alternateLabel}
             onAlternate={onAlternate}
+            startDisabled={activeItems.length === 0}
           />
         </div>
       </div>
@@ -120,11 +167,11 @@ export function SentenceBuildSession({
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Set complete</h1>
           <p className="mt-2 text-sm text-muted">
-            {passed} of {items.length} correct
+            {passed} of {activeItems.length} correct
           </p>
         </div>
         <ul className="space-y-2">
-          {items.map((item, itemIndex) => {
+          {activeItems.map((item, itemIndex) => {
             const isCorrect = results[itemIndex];
             return (
               <li
@@ -152,29 +199,38 @@ export function SentenceBuildSession({
             );
           })}
         </ul>
-        <button
-          type="button"
-          onClick={() => {
-            setPhase("active");
-            setIndex(0);
-            setSlots([]);
-            setDrag(null);
-            setChecked(false);
-            setResults([]);
-          }}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          Start again
-        </button>
-        {onAlternate && alternateLabel ? (
+        <div className="flex flex-col gap-2">
           <button
             type="button"
-            onClick={onAlternate}
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-line bg-paper px-5 text-sm font-medium text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            onClick={() => {
+              setPhase("active");
+              setIndex(0);
+              setSlots([]);
+              setDrag(null);
+              setChecked(false);
+              setResults([]);
+            }}
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            {alternateLabel}
+            Start again
           </button>
-        ) : null}
+          {onAlternate && alternateLabel ? (
+            <button
+              type="button"
+              onClick={onAlternate}
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-line bg-paper px-5 text-sm font-medium text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {alternateLabel}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => setPhase("idle")}
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-line bg-surface px-5 text-sm font-medium text-ink transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Choose set
+          </button>
+        </div>
       </div>
     );
   }
@@ -188,7 +244,7 @@ export function SentenceBuildSession({
       : current.pieces.map(() => null);
   const starChoice = placements[current.star];
   const correct = starChoice === answerIndex;
-  const isLast = index + 1 >= items.length;
+  const isLast = index + 1 >= activeItems.length;
 
   function freshSlots(prev: (number | null)[]): (number | null)[] {
     return prev.length === current.pieces.length
@@ -335,7 +391,7 @@ export function SentenceBuildSession({
       <div>
         <h1 className="text-lg font-semibold tracking-tight">Sentence build</h1>
         <p className="mt-0.5 text-sm text-muted">
-          {index + 1} / {items.length}
+          {index + 1} / {activeItems.length}
         </p>
       </div>
 

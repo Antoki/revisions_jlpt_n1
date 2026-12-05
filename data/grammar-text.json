@@ -259,5 +259,191 @@
         "meaning": "Viewers would surely think father and daughter were on bad terms."
       }
     ]
+  },
+  {
+    "id": 4,
+    "lead": "以下は、読書と記憶の関係について書かれたコラムである。",
+    "source": "メディアと認知研究会『読むことの現在』",
+    "notes": [
+      "（注1）定着する：知識としてしっかり残る"
+    ],
+    "parts": [
+      {
+        "text": "スマートフォンやタブレットの普及により、どこにいても膨大な文章を手軽に読める時代になった。検索機能を使えば、必要な箇所を一瞬で見つけ出すこともできる。"
+      },
+      { "blank": 16 },
+      {
+        "text": "、画面上でざっと目を通しただけの情報は、頭に入った気にはなっても、驚くほど記憶に残りにくいと感じたことはないだろうか。\n\n実際、短い記事を次々とスクロールしながら"
+      },
+      { "blank": 17 },
+      {
+        "text": "内容を忘れてしまい、数日後には何を読んだのかすら思い出せないことが少なくない。一方で、紙の本で読んだ文章は、「ページの右上あたりに書いてあった」といった空間的な手がかりが、紙の質感や重み"
+      },
+      { "blank": 18 },
+      {
+        "text": "、記憶の定着を助けているのだという。\n\n"
+      },
+      { "blank": 19 },
+      {
+        "text": "、デジタル機器による読書をすべて否定する必要はない。素早く事実を確認したいときには電子媒体が圧倒的に便利である。目的に応じて媒体を賢く使い分けることこそ、情報過多の時代を生きる私たちに求められている姿勢なの"
+      },
+      { "blank": 20 },
+      { "text": "。" }
+    ],
+    "blanks": [
+      {
+        "id": 16,
+        "choices": [
+          "とはいうものの",
+          "とみるや",
+          "とあれば",
+          "とばかりに"
+        ],
+        "answer": 0,
+        "explanation": "前の文で便利さを認めたうえで、「しかし実際には」と問題点を切り出す逆接表現「とはいうものの」が入る。",
+        "meaning": "Having said that, information merely skimmed on a screen rarely sticks in memory."
+      },
+      {
+        "id": 17,
+        "choices": [
+          "読むべく",
+          "読むそばから",
+          "読んだが最後",
+          "読むに堪えず"
+        ],
+        "answer": 1,
+        "explanation": "「読んでもすぐに次々と忘れてしまう」という反復的な忘却を表す「読むそばから」が入る。",
+        "meaning": "You forget the content almost as soon as you read it."
+      },
+      {
+        "id": 18,
+        "choices": [
+          "をよそに",
+          "はおろか",
+          "と相まって",
+          "にひきかえ"
+        ],
+        "answer": 2,
+        "explanation": "「空間的な手がかり」と「紙の質感や重み」の二つの要素が結びついて効果を高めることを表す「と相まって」が入る。",
+        "meaning": "Spatial cues, coupled with the texture and weight of paper, help anchor memory."
+      },
+      {
+        "id": 19,
+        "choices": [
+          "したがって",
+          "とはいえ",
+          "すなわち",
+          "なぜなら"
+        ],
+        "answer": 1,
+        "explanation": "紙の利点を述べたあと、「そうは言ってもデジタルを否定する必要はない」と議論の行き過ぎを抑える逆接の「とはいえ」が入る。",
+        "meaning": "Even so, there is no need to reject digital reading altogether."
+      },
+      {
+        "id": 20,
+        "choices": [
+          "ではあるまいか",
+          "べくもない",
+          "にすぎないだろう",
+          "きらいがある"
+        ],
+        "answer": 0,
+        "explanation": "筆者の主張を穏やかな問題提起として締めくくる「〜なのではあるまいか（＝〜ではないだろうか）」が入る。",
+        "meaning": "Might that wise balance not be the very attitude required of us today?"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "lead": "以下は、地域の伝統工芸を取材した記事である。",
+    "source": "地域文化ジャーナル『技をつなぐ人々』",
+    "notes": [
+      "（注1）見本市：商品を展示して紹介する催し"
+    ],
+    "parts": [
+      {
+        "text": "山あいの小さな工房で作られる漆器が、いま国内外の注目を集めている。数年前までは後継者不足に悩み、廃業すら検討されていたというが、若手職人が海外の見本市に出展し"
+      },
+      { "blank": 21 },
+      {
+        "text": "、注文が相次ぐようになった。\n\n評価されている理由は、単なる目新しさではない。何百年も受け継がれてきた伝統の製法"
+      },
+      { "blank": 22 },
+      {
+        "text": "丁寧に仕上げながらも、現代の食卓になじむ色合いや形を取り入れている点にある。その人気はいまや国内"
+      },
+      { "blank": 23 },
+      {
+        "text": "、欧米やアジアのレストランにまで広がっている。\n\nもちろん、新しい挑戦が最初から順調だったわけではない。古参の職人との意見の食い違いなど、軌道に乗るまで並々ならぬ苦労があったことは"
+      },
+      { "blank": 24 },
+      {
+        "text": "。伝統を守りつつ革新を続けるこの工房の技が、次の世代へも豊かに受け継がれていくことを"
+      },
+      { "blank": 25 },
+      { "text": "。" }
+    ],
+    "blanks": [
+      {
+        "id": 21,
+        "choices": [
+          "てからというもの",
+          "たところで",
+          "たが最後",
+          "てこそ"
+        ],
+        "answer": 0,
+        "explanation": "ある出来事をきっかけとして、それ以後ずっと状態が大きく変わったことを表す「てからというもの」が入る。",
+        "meaning": "Ever since the young craftspeople exhibited at an overseas trade fair, orders have poured in."
+      },
+      {
+        "id": 22,
+        "choices": [
+          "にひきかえ",
+          "を振り出しに",
+          "に則って",
+          "をよそに"
+        ],
+        "answer": 2,
+        "explanation": "「伝統の製法という基準・しきたりに従って」という意味を表す「に則って」が入る。",
+        "meaning": "Finishing each piece carefully in accordance with centuries-old methods."
+      },
+      {
+        "id": 23,
+        "choices": [
+          "を限りに",
+          "にとどまらず",
+          "をおいて",
+          "にかぎって"
+        ],
+        "answer": 1,
+        "explanation": "「国内の範囲だけにとどまらないで、さらに海外にまで」と広がりを表す「にとどまらず」が入る。",
+        "meaning": "Its popularity now extends not only within Japan, but to restaurants in Europe, America, and Asia."
+      },
+      {
+        "id": 24,
+        "choices": [
+          "想像に堪えない",
+          "想像すべくもない",
+          "想像にすぎない",
+          "想像にかたくない"
+        ],
+        "answer": 3,
+        "explanation": "「容易に想像できる」を表す慣用表現「想像にかたくない」が入る。「〜に堪えない」は『見るに堪えない・感謝に堪えない』などに使い、『想像』とは結ばない。",
+        "meaning": "It is not hard to imagine the extraordinary struggles it took to get on track."
+      },
+      {
+        "id": 25,
+        "choices": [
+          "願わずじまいだ",
+          "願ってやまない",
+          "願うきらいがある",
+          "願う始末だ"
+        ],
+        "answer": 1,
+        "explanation": "今後の発展を心から強く願う結びの表現「願ってやまない」が入る。",
+        "meaning": "One cannot help sincerely hoping this craft will be richly passed down to the next generation."
+      }
+    ]
   }
 ]

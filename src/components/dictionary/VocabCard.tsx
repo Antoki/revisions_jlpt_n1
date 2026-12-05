@@ -3,12 +3,14 @@
 import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 import type { VocabularyEntry } from "@/lib/types";
+import { getEntryCategory } from "@/lib/vocabulary";
 
 export function VocabCard({ entry }: { entry: VocabularyEntry }) {
   const [open, setOpen] = useState(false);
   const detailsId = useId();
   const showReading = Boolean(entry.kana) && entry.kana !== entry.kanji;
   const hasDetails = Boolean(entry.nuance || entry.example);
+  const isGrammar = getEntryCategory(entry) === "grammar";
 
   return (
     <article className="rounded-xl border border-line bg-surface px-4 py-4">
@@ -22,7 +24,20 @@ export function VocabCard({ entry }: { entry: VocabularyEntry }) {
               {entry.kana}
             </p>
           ) : null}
+          {entry.formation ? (
+            <p
+              lang="ja"
+              className="mt-2 inline-block rounded-md border border-line bg-paper px-2 py-0.5 text-xs text-muted"
+            >
+              {entry.formation}
+            </p>
+          ) : null}
         </div>
+        {isGrammar ? (
+          <span className="shrink-0 rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs font-medium text-muted">
+            Grammar
+          </span>
+        ) : null}
       </div>
 
       <p className="mt-3 text-sm text-ink">{entry.meaning}</p>
