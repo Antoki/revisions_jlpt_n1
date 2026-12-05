@@ -5,6 +5,8 @@ import {
   initialAttempt,
   isMeaningCorrect,
   isReadingCorrect,
+  MEANING_SIMILARITY_THRESHOLD,
+  meaningSimilarity,
   pickWeightedBatch,
   recordOutcome,
 } from "./quiz";
@@ -103,6 +105,60 @@ describe("isMeaningCorrect", () => {
 
   it("rejects an empty guess", () => {
     expect(isMeaningCorrect("  ", entry)).toBe(false);
+  });
+
+  it("accepts a close paraphrase once similarity clears the threshold", () => {
+    const clue = {
+      meaning: "a clue that it might be yours",
+      meaningFr: "une idée, une piste (ça me dit quelque chose)",
+    };
+
+    for (const answer of [
+      "a clue",
+      "clue",
+      "to have a clue about something",
+      "I have a clue",
+      "an idea",
+      "idea",
+    ]) {
+      expect(meaningSimilarity(answer, clue), answer).toBeGreaterThanOrEqual(
+        MEANING_SIMILARITY_THRESHOLD,
+      );
+      expect(isMeaningCorrect(answer, clue), answer).toBe(true);
+    }
+  });
+
+  it("rejects a fragment or an unrelated gloss below the threshold", () => {
+    const clue = {
+      meaning: "a clue that it might be yours",
+      meaningFr: "une idée, une piste (ça me dit quelque chose)",
+    };
+
+    for (const answer of ["yours", "might", "something", "custom"]) {
+      expect(meaningSimilarity(answer, clue), answer).toBeLessThan(
+        MEANING_SIMILARITY_THRESHOLD,
+      );
+      expect(isMeaningCorrect(answer, clue), answer).toBe(false);
+    }
+  });
+
+  it("accepts a near spelling of the stored meaning", () => {
+    const abandonment = { meaning: "abandonment", meaningFr: "" };
+    expect(meaningSimilarity("abandoment", abandonment)).toBeGreaterThanOrEqual(
+      MEANING_SIMILARITY_THRESHOLD,
+    );
+    expect(isMeaningCorrect("abandoment", abandonment)).toBe(true);
+  });
+
+  it("accepts a shorter gloss that keeps the informative words", () => {
+    const term = {
+      meaning: "the immediate short term",
+      meaningFr: "l'immédiat, le court terme",
+    };
+    expect(isMeaningCorrect("short term", term)).toBe(true);
+    expect(isMeaningCorrect("immediate", term)).toBe(true);
+    expect(isMeaningCorrect("term", term)).toBe(false);
+    expect(isMeaningCorrect("banana", term)).toBe(false);
   });
 });
 
