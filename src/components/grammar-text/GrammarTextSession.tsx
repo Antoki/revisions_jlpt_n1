@@ -3,6 +3,10 @@
 import { Check, FileText, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
+  type GenerateRequest,
+  SetActions,
+} from "@/components/generate/SetActions";
+import {
   insertedText,
   listQuestions,
   type GrammarTextBlank,
@@ -16,8 +20,18 @@ const BOOK_PASSAGE_LIMIT = 3;
 
 export function GrammarTextSession({
   passages,
+  summary,
+  generate,
+  alternateLabel,
+  onAlternate,
+  onBegin,
 }: {
   passages: GrammarTextPassage[];
+  summary?: string;
+  generate?: GenerateRequest;
+  alternateLabel?: string;
+  onAlternate?: () => void;
+  onBegin?: () => void;
 }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [setFilter, setSetFilter] = useState<SetFilter>("all");
@@ -51,6 +65,7 @@ export function GrammarTextSession({
   const passage = activePassages[passageIndex];
 
   function begin() {
+    onBegin?.();
     const first = activePassages[0];
     setPhase("active");
     setPassageIndex(0);
@@ -117,19 +132,22 @@ export function GrammarTextSession({
             })}
           </div>
           <ul className="mt-5 space-y-2 text-sm text-ink">
-            <li>{`${activePassages.length} passages, ${questions.length} blanks`}</li>
+            <li>
+              {summary ??
+                `${activePassages.length} passages, ${questions.length} blanks`}
+            </li>
             <li>Every blank for a passage is shown together</li>
             <li>Select a numbered blank, then the expression you want</li>
             <li>A note appears after you check the passage</li>
+            {generate ? <li>Or write a new JLPT N1 passage for today</li> : null}
           </ul>
-          <button
-            type="button"
-            disabled={activePassages.length === 0}
-            onClick={begin}
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40"
-          >
-            Start
-          </button>
+          <SetActions
+            onStart={begin}
+            generate={generate}
+            alternateLabel={alternateLabel}
+            onAlternate={onAlternate}
+            startDisabled={activePassages.length === 0}
+          />
         </div>
       </div>
     );
@@ -181,6 +199,15 @@ export function GrammarTextSession({
           >
             Start again
           </button>
+          {onAlternate && alternateLabel ? (
+            <button
+              type="button"
+              onClick={onAlternate}
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-line bg-paper px-5 text-sm font-medium text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {alternateLabel}
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={() => setPhase("idle")}

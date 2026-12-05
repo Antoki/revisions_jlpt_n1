@@ -10,6 +10,10 @@ import {
   useState,
 } from "react";
 import {
+  type GenerateRequest,
+  SetActions,
+} from "@/components/generate/SetActions";
+import {
   assembledSentence,
   starPieceIndex,
   type SentenceBuildItem,
@@ -20,7 +24,21 @@ type SetFilter = "all" | "extra" | "book";
 
 const BOOK_LIMIT = 15;
 
-export function SentenceBuildSession({ items }: { items: SentenceBuildItem[] }) {
+export function SentenceBuildSession({
+  items,
+  summary,
+  generate,
+  alternateLabel,
+  onAlternate,
+  onBegin,
+}: {
+  items: SentenceBuildItem[];
+  summary?: string;
+  generate?: GenerateRequest;
+  alternateLabel?: string;
+  onAlternate?: () => void;
+  onBegin?: () => void;
+}) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [setFilter, setSetFilter] = useState<SetFilter>("all");
   const [index, setIndex] = useState(0);
@@ -117,14 +135,14 @@ export function SentenceBuildSession({ items }: { items: SentenceBuildItem[] }) 
             })}
           </div>
           <ul className="mt-5 space-y-2 text-sm text-ink">
-            <li>{`${activeItems.length} questions in order`}</li>
+            <li>{summary ?? `${activeItems.length} questions in order`}</li>
             <li>Drag words into the blanks. Only the star is checked</li>
-            <li>A grammar note appears after you check</li>
+            <li>A note appears after you check, when the key has one</li>
+            {generate ? <li>Or write a new JLPT N1 set for today</li> : null}
           </ul>
-          <button
-            type="button"
-            disabled={activeItems.length === 0}
-            onClick={() => {
+          <SetActions
+            onStart={() => {
+              onBegin?.();
               setPhase("active");
               setIndex(0);
               setSlots([]);
@@ -132,10 +150,11 @@ export function SentenceBuildSession({ items }: { items: SentenceBuildItem[] }) 
               setChecked(false);
               setResults([]);
             }}
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-paper transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40"
-          >
-            Start
-          </button>
+            generate={generate}
+            alternateLabel={alternateLabel}
+            onAlternate={onAlternate}
+            startDisabled={activeItems.length === 0}
+          />
         </div>
       </div>
     );
@@ -195,6 +214,15 @@ export function SentenceBuildSession({ items }: { items: SentenceBuildItem[] }) 
           >
             Start again
           </button>
+          {onAlternate && alternateLabel ? (
+            <button
+              type="button"
+              onClick={onAlternate}
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-line bg-paper px-5 text-sm font-medium text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {alternateLabel}
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={() => setPhase("idle")}
