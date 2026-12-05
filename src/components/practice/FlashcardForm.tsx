@@ -132,7 +132,7 @@ export function FlashcardForm({
         <label htmlFor="meaning-input" className="text-sm font-medium text-ink">
           Meaning
         </label>
-        <p className="mt-0.5 text-xs text-muted">French or English</p>
+        <p className="mt-0.5 text-xs text-muted">French or English. A close meaning counts.</p>
         <input
           id="meaning-input"
           value={meaning}
